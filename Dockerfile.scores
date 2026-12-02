@@ -5,8 +5,10 @@
 # consolidated numbers collapse into a static snapshot there (written once).
 # Binds 0.0.0.0 *inside* the container so Caddy can reach it over the
 # compose network; the port is never published to the host (see compose).
-FROM python:3.15.2-slim
+FROM python:3.15-slim
 WORKDIR /app
+# Upgrade pip and install fixed versions of vulnerable packages
+RUN pip install --no-cache-dir --upgrade pip setuptools>=78.1.1 urllib3>=2.8.0 msgpack>=1.2.3
 COPY scores/ ./
 # the puzzle stores ride along at ./puzzles (server.py looks there first)
 COPY puzzles/ ./puzzles/

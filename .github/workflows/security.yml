@@ -31,7 +31,7 @@ jobs:
       - name: build the web image
         run: docker build -f Dockerfile.web -t daily-web:scan .
       - name: scan the scores image
-        uses: aquasecurity/trivy-action@v0.38.0
+        uses: aquasecurity/trivy-action@master
         with:
           image-ref: daily-scores:scan
           vuln-type: os,library
@@ -40,7 +40,7 @@ jobs:
           exit-code: '1'
           format: table
       - name: scan the web image
-        uses: aquasecurity/trivy-action@v0.38.0
+        uses: aquasecurity/trivy-action@master
         with:
           image-ref: daily-web:scan
           vuln-type: os,library
